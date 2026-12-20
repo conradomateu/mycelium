@@ -10,14 +10,14 @@ import {
 } from "./_registry.js";
 
 describe("Tool Registry", () => {
-  it("has 9 tools registered", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(9);
+  it("has 10 tools registered", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(10);
   });
 
   it("contains all expected tool ids", () => {
     const expected = [
       "claude-code", "codex", "gemini-cli", "opencode",
-      "openclaw", "cursor", "vscode", "antigravity", "kimi",
+      "openclaw", "cursor", "vscode", "antigravity", "kimi", "pi",
     ];
     for (const id of expected) {
       expect(TOOL_REGISTRY[id]).toBeDefined();
@@ -65,8 +65,8 @@ describe("getDescriptor", () => {
 });
 
 describe("toolsWithCapability", () => {
-  it("returns all 9 for mcp", () => {
-    expect(toolsWithCapability("mcp")).toHaveLength(9);
+  it("returns all 10 for mcp", () => {
+    expect(toolsWithCapability("mcp")).toHaveLength(10);
   });
 
   it("returns tools with hooks capability", () => {
@@ -81,6 +81,15 @@ describe("toolsWithCapability", () => {
     expect(rules).toHaveLength(3);
     const ids = rules.map(t => t.id).sort();
     expect(ids).toEqual(["codex", "cursor", "vscode"]);
+  });
+
+  it("includes pi in agents capability with expected agent paths", () => {
+    const agents = toolsWithCapability("agents");
+    expect(agents.map(t => t.id)).toContain("pi");
+    const pi = getDescriptor("pi");
+    expect(pi.paths.agents).toBe("~/.pi/agent/agents/");
+    expect(pi.paths.projectAgents).toBe(".pi/agents/");
+    expect(pi.capabilities).toEqual(["mcp", "skills", "agents", "commands"]);
   });
 });
 

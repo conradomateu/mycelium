@@ -9,6 +9,7 @@ import { cursor } from "./cursor.js";
 import { vscode } from "./vscode.js";
 import { antigravity } from "./antigravity.js";
 import { kimi } from "./kimi.js";
+import { pi } from "./pi.js";
 
 export const TOOL_REGISTRY: Record<string, ToolDescriptor> = {
   [claudeCode.id]: claudeCode,
@@ -20,6 +21,7 @@ export const TOOL_REGISTRY: Record<string, ToolDescriptor> = {
   [vscode.id]: vscode,
   [antigravity.id]: antigravity,
   [kimi.id]: kimi,
+  [pi.id]: pi,
 };
 
 export const ALL_TOOL_IDS = Object.keys(TOOL_REGISTRY);

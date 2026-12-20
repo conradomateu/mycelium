@@ -12,6 +12,7 @@ import cursorSvg from "./svg/cursor.svg?raw";
 import vscodeSvg from "./svg/vscode.svg?raw";
 import antigravitySvg from "./svg/antigravity.svg?raw";
 import kimiSvg from "./svg/kimi.svg?raw";
+import piSvg from "./svg/pi.svg?raw";
 import githubSvg from "./svg/github.svg?raw";
 import mcpSvg from "./svg/mcp.svg?raw";
 import { TOOL_REGISTRY } from "@mycelish/core";
@@ -66,6 +67,10 @@ export function KimiIcon({ size = 16 }: IconProps) {
   return <SvgIcon svg={kimiSvg} size={size} />;
 }
 
+export function PiIcon({ size = 16 }: IconProps) {
+  return <SvgIcon svg={piSvg} size={size} />;
+}
+
 const SVG_MAP: Record<string, string> = {
   claude: claudeSvg,
   openai: openaiSvg,
@@ -76,6 +81,7 @@ const SVG_MAP: Record<string, string> = {
   vscode: vscodeSvg,
   antigravity: antigravitySvg,
   kimi: kimiSvg,
+  pi: piSvg,
 };
 
 export const TOOL_ICONS: Record<string, React.ReactNode> = Object.fromEntries(

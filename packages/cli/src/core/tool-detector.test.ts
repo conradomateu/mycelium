@@ -127,6 +127,7 @@ describe("ToolDetector", () => {
         "vscode",
         "antigravity",
         "kimi",
+        "pi",
       ];
       expect(tools).toHaveLength(expectedIds.length);
       expect(tools.map((t) => t.id)).toEqual(expectedIds);
